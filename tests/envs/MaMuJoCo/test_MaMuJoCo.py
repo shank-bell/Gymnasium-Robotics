@@ -10,7 +10,7 @@ import pytest
 from gymnasium.utils.env_checker import data_equivalence
 from gymnasium.utils.env_match import check_environments_match
 from packaging.version import Version
-from pettingzoo.test import parallel_api_test
+from pettingzoo.test import parallel_api_test, state_test
 
 import gymnasium_robotics
 import gymnasium_robotics.envs.multiagent_mujoco.many_segment_swimmer as many_segment_swimmer
@@ -151,6 +151,17 @@ def test_general(observation_depth, task) -> None:
             **task.kwargs,
         ),
         num_cycles=1_000_000,
+    )
+
+
+@pytest.mark.filterwarnings("ignore:Environment's .* state space value is")
+@pytest.mark.parametrize("task", pre_defined_factorizations)
+def test_state_space(task):
+    """Asserts that `state()` and `state_space` pass PettingZoo's `state_test`."""
+    make_kwargs = dict(scenario=task.scenario, agent_conf=task.conf, **task.kwargs)
+    state_test(
+        pettingzoo.make("aec", ENV_ID, **make_kwargs),
+        pettingzoo.make("parallel", ENV_ID, **make_kwargs),
     )
 
 

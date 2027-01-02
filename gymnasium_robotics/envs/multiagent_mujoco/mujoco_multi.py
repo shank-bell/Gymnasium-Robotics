@@ -194,6 +194,9 @@ class _MultiAgentMujocoEnv(pettingzoo.utils.env.ParallelEnv):
                 )
             )
 
+        # `state()` returns the observation of the unwrapped single agent environment
+        self.state_space = self.single_agent_env.unwrapped.observation_space
+
     def _create_base_gym_env(
         self, scenario: str, agent_conf: str, render_mode: str, **kwargs
     ) -> gymnasium.envs.mujoco.mujoco_env.MujocoEnv:

@@ -38,6 +38,10 @@ observations, infos = env.reset(seed=42)
 env.close()
 ```
 
+`env.state()` returns the global state, which is the observation of the underlying
+single agent environment. `env.state_space` describes it, for example to size a
+centralized critic.
+
 MaMuJoCo mainly uses the [PettingZoo.ParallelAPI](https://pettingzoo.farama.org/api/parallel/), but also supports a few extra functions:
 
 ```{eval-rst}
